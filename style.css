@@ -1,0 +1,117 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, #000 60%, #ff69b4 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.envelope {
+  position: relative;
+  width: min(80vw, 320px);
+  height: min(50vw, 220px);
+  cursor: pointer;
+  perspective: 1000px;
+  z-index: 10;
+}
+
+/* Tampa */
+.envelope-lid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 60%;
+  background: #ffe5ec;
+  border-radius: 0 0 80px 80px/0 0 80px 80px;
+  z-index: 3;
+  transition: transform 1s;
+  transform-origin: bottom center;
+}
+
+.envelope.open .envelope-lid {
+  transform: rotateX(-120deg);
+}
+
+/* Parte de baixo */
+.envelope-lid-secondary {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 65%;
+  background: #ffc2d1;
+  z-index: 1;
+  border-radius: 0 0 30px 30px/0 0 15px 15px;
+}
+
+/* Carta */
+.card-wrapper {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  width: 85%;
+  height: 70%;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Arial", sans-serif;
+  font-size: clamp(14px, 4vw, 22px);
+  color: #ff4d6d;
+  font-weight: bold;
+
+  opacity: 0;
+  transform: translate(-50%, 50%);
+  transition: transform 1s ease, opacity 1s ease;
+  text-align: center;
+  padding: 10px;
+}
+
+.envelope.open .card-wrapper {
+  opacity: 1;
+  transform: translate(-50%, -120%);
+}
+
+/* Texto da carta */
+.card-wrapper span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CORAÇÕES */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 20px;
+  opacity: 0.8;
+  animation: floatUp 4s linear forwards;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.8);
+    opacity: 0;
+  }
+}
